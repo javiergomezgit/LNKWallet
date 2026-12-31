@@ -275,3 +275,21 @@
 "settings.erase_vault.confirm" = "Turn On";
 "masterpassword.alert.wrong.erase_message" = "Your vault will be erased after %d more failed attempt(s).";
 "masterpassword.button.locked" = "Try again in %@";
+
+// MARK: - Quick camera
+"quickcamera.intent.title" = "Take a Private Photo";
+"quickcamera.widget.name" = "LNK Camera";
+"quickcamera.widget.description" = "Take a photo that goes straight to your vault.";
+"quickcamera.hint" = "Photos go straight to your vault";
+"quickcamera.saved" = "Saved: %d";
+"quickcamera.failed" = "That photo wasn't saved. Try again.";
+"quickcamera.unavailable" = "The camera isn't available.";
+"quickcamera.close" = "Close camera";
+"quickcamera.flip" = "Switch camera";
+"quickcamera.shutter" = "Take photo";
+"quickcamera.flash.auto" = "Flash: automatic";
+"quickcamera.flash.on" = "Flash: on";
+"quickcamera.flash.off" = "Flash: off";
+"quickcamera.no_access.title" = "Camera Access Needed";
+"quickcamera.no_access.message" = "Allow LNK Wallet to use the camera in Settings.";
+"quickcamera.no_access.settings" = "Open Settings";

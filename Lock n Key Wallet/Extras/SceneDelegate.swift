@@ -13,6 +13,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var authStateHandle: AuthStateDidChangeListenerHandle?
     private var privacyCover: UIView?
+    private var cameraWindow: UIWindow?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
@@ -22,6 +23,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             self?.updatePrivacyCover()
         }
         updatePrivacyCover()
+
+        NotificationCenter.default.addObserver(self, selector: #selector(openQuickCameraIfRequested),
+                                               name: QuickCameraRequest.received, object: nil)
+        handleURLs(connectionOptions.urlContexts)
 
         // Wait for the sign-in to reach the shared keychain, or the first callback can be a
         // transient nil that sends a signed-in user back to the sign-in screen
@@ -49,8 +54,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
+    // The Home and Lock Screen widgets, while the app is already running
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        handleURLs(URLContexts)
+    }
+
     func sceneDidBecomeActive(_ scene: UIScene) {
         updatePrivacyCover()
+        openQuickCameraIfRequested()
+        (UIApplication.shared.delegate as? AppDelegate)?.whenAuthReady { PhotoQueue.uploadPending() }
     }
 
     // Before iOS takes the app-switcher snapshot
@@ -90,6 +102,50 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if autoLock {
             UserDefaults.standard.set(true, forKey: "locked_app")
         }
+        // Opening the app normally afterwards goes to the vault. The vault's window needs its own
+        // cover: iOS takes the app-switcher snapshot after this returns.
+        if let camera = cameraWindow?.rootViewController as? QuickCameraController {
+            camera.close()
+            showPrivacyCover(capturing: false)
+        }
+    }
+
+    // MARK: — Quick camera
+
+    private func handleURLs(_ contexts: Set<UIOpenURLContext>) {
+        if contexts.contains(where: { $0.url == QuickCameraRequest.url }) {
+            QuickCameraRequest.send()
+        }
+    }
+
+    // In its own window, so the lock screen underneath stays in place and closing the camera can't
+    // uncover the vault. Without a signed-in user there is no vault to save to: the app opens as usual.
+    @objc private func openQuickCameraIfRequested() {
+        guard QuickCameraRequest.isPending, let windowScene = window?.windowScene,
+              windowScene.activationState == .foregroundActive else { return }
+        (UIApplication.shared.delegate as? AppDelegate)?.whenAuthReady { [weak self] in
+            guard let self = self, QuickCameraRequest.isPending else { return }
+            QuickCameraRequest.finish()
+            guard self.cameraWindow == nil, let uid = Auth.auth().currentUser?.uid else { return }
+
+            let camera = QuickCameraController(userID: uid) { [weak self] in self?.closeQuickCamera() }
+            let cameraWindow = UIWindow(windowScene: windowScene)
+            cameraWindow.windowLevel        = .normal + 1
+            cameraWindow.rootViewController = camera
+            cameraWindow.makeKeyAndVisible()
+            self.cameraWindow = cameraWindow
+            self.updatePrivacyCover()
+            NotificationCenter.default.post(name: QuickCameraController.didOpen, object: nil)
+        }
+    }
+
+    private func closeQuickCamera() {
+        guard let cameraWindow = cameraWindow else { return }
+        cameraWindow.isHidden = true
+        self.cameraWindow = nil
+        window?.makeKeyAndVisible()
+        updatePrivacyCover()
+        NotificationCenter.default.post(name: QuickCameraController.didClose, object: nil)
     }
 
     // MARK: — Privacy cover
@@ -109,7 +165,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     // Hides the vault behind the logo. While capturing, also says why the app is hidden
     private func showPrivacyCover(capturing: Bool) {
-        guard let window = window else { return }
+        guard let window = cameraWindow ?? window else { return }
         privacyCover?.removeFromSuperview()
 
         let cover = UIView(frame: window.bounds)

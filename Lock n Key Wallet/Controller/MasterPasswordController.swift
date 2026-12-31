@@ -21,6 +21,8 @@ class MasterPasswordController: UIViewController {
     var setPassword      = true
     var temporalPassword = ""
     private var lockoutTimer: Timer?
+    private var faceIDContext: LAContext?
+    private var waitsForFaceID = false  // held back while the quick camera is open or the app isn't active
 
     // MARK: — Lifecycle
 
@@ -34,6 +36,8 @@ class MasterPasswordController: UIViewController {
         passwordText.addTarget(self,
                                action: #selector(textFieldDidChange(_:)),
                                for: .editingChanged)
+
+        setupFaceIDTiming()
 
         let hasPassword = UserDefaults.standard.bool(forKey: "found_passcode")
         if hasPassword {
@@ -95,6 +99,13 @@ class MasterPasswordController: UIViewController {
         requirementsLabel.textColor = UIColor.black.withAlphaComponent(0.6)
         requirementsLabel.numberOfLines = 0
         requirementsLabel.alpha     = 0.9
+    }
+
+    private func setupFaceIDTiming() {
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(holdFaceID), name: QuickCameraController.didOpen, object: nil)
+        center.addObserver(self, selector: #selector(resumeFaceID), name: QuickCameraController.didClose, object: nil)
+        center.addObserver(self, selector: #selector(resumeFaceID), name: UIApplication.didBecomeActiveNotification, object: nil)
     }
 
     // MARK: — Data
@@ -290,8 +301,14 @@ class MasterPasswordController: UIViewController {
     private func tryFaceIDUnlock() {
         let faceIDEnabled = UserDefaults.standard.bool(forKey: "unlock_with_face_id")
         guard faceIDEnabled else { return }
+        guard UIApplication.shared.applicationState == .active, !isQuickCameraOpen else {
+            waitsForFaceID = true
+            return
+        }
+        waitsForFaceID = false
 
         let context = LAContext()
+        faceIDContext = context
         var error: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) else { return }
 
@@ -307,6 +324,25 @@ class MasterPasswordController: UIViewController {
                 }
             }
         }
+    }
+
+    // The camera opens without unlocking, so a Face ID prompt mustn't appear over it
+    @objc private func holdFaceID() {
+        guard !setPassword else { return }
+        faceIDContext?.invalidate()
+        waitsForFaceID = true
+    }
+
+    @objc private func resumeFaceID() {
+        guard waitsForFaceID, !setPassword else { return }
+        tryFaceIDUnlock()
+    }
+
+    private var isQuickCameraOpen: Bool {
+        QuickCameraRequest.isPending || UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .contains { !$0.isHidden && $0.rootViewController is QuickCameraController }
     }
 
     // Only reached when the user turned on Settings › Erase Vault After Limit. Erased or not (offline),

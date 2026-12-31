@@ -14,8 +14,6 @@
 		222384C7274D361D00FBF76A /* MasterPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222384C6274D361D00FBF76A /* MasterPasswordController.swift */; };
 		222384EE2751793700FBF76A /* DBManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222384ED2751793700FBF76A /* DBManager.swift */; };
 		222384F127517FFF00FBF76A /* DatasViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222384EF27517FFF00FBF76A /* DatasViewCell.swift */; };
-		22A1B0C0306400000000A0B4 /* ImageThumbnails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A0B3 /* ImageThumbnails.swift */; };
-		22A1B0C0306400000000A0B2 /* ImageGridCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A0B1 /* ImageGridCell.swift */; };
 		222384F227517FFF00FBF76A /* DatasViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 222384F027517FFF00FBF76A /* DatasViewCell.xib */; };
 		22290D332F84310D009B11BA /* Tools.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 22290D322F84310D009B11BA /* Tools.storyboard */; };
 		22290D352F8431B6009B11BA /* ToolsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22290D342F8431B3009B11BA /* ToolsViewController.swift */; };
@@ -73,6 +71,15 @@
 		22A1B0C0306400000000A002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A001 /* PrivacyInfo.xcprivacy */; };
 		22A1B0C0306400000000A004 /* Acknowledgements.txt in Resources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A003 /* Acknowledgements.txt */; };
 		22A1B0C0306400000000A006 /* AcknowledgementsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A005 /* AcknowledgementsController.swift */; };
+		22A1B0C0306400000000A0B2 /* ImageGridCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A0B1 /* ImageGridCell.swift */; };
+		22A1B0C0306400000000A0B4 /* ImageThumbnails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A0B3 /* ImageThumbnails.swift */; };
+		22A1B0C0306400000000C011 /* LNKShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C001 /* LNKShortcuts.swift */; };
+		22A1B0C0306400000000C012 /* PhotoQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C002 /* PhotoQueue.swift */; };
+		22A1B0C0306400000000C013 /* QuickCameraController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C003 /* QuickCameraController.swift */; };
+		22A1B0C0306400000000C014 /* OpenQuickCameraIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C004 /* OpenQuickCameraIntent.swift */; };
+		22A1B0C0306400000000C020 /* OpenQuickCameraIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C004 /* OpenQuickCameraIntent.swift */; };
+		22A1B0C0306400000000C021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2295C5802748722F0050FA7D /* Assets.xcassets */; };
+		22A1B0C0306400000000C022 /* LNK Widgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C030 /* LNK Widgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		22BD8B42287A85E800AF53EA /* DataImageController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BD8B41287A85E800AF53EA /* DataImageController.swift */; };
 		22CAFBD127543937006D02AA /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CAFBD027543937006D02AA /* Extensions.swift */; };
 		7A1B2C3D4E5F678901234568 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1B2C3D4E5F678901234567 /* SessionManager.swift */; };
@@ -86,6 +93,13 @@
 			remoteGlobalIDString = 225C8327306315FC00A059F9;
 			remoteInfo = "LNK AutoFill";
 		};
+		22A1B0C0306400000000C031 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2295C5692748722E0050FA7D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 22A1B0C0306400000000C040;
+			remoteInfo = "LNK Widgets";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -96,6 +110,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				225C8335306315FC00A059F9 /* LNK AutoFill.appex in Embed Foundation Extensions */,
+				22A1B0C0306400000000C022 /* LNK Widgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -110,8 +125,6 @@
 		222384C6274D361D00FBF76A /* MasterPasswordController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterPasswordController.swift; sourceTree = "<group>"; };
 		222384ED2751793700FBF76A /* DBManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DBManager.swift; sourceTree = "<group>"; };
 		222384EF27517FFF00FBF76A /* DatasViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatasViewCell.swift; sourceTree = "<group>"; };
-		22A1B0C0306400000000A0B3 /* ImageThumbnails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageThumbnails.swift; sourceTree = "<group>"; };
-		22A1B0C0306400000000A0B1 /* ImageGridCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGridCell.swift; sourceTree = "<group>"; };
 		222384F027517FFF00FBF76A /* DatasViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DatasViewCell.xib; sourceTree = "<group>"; };
 		22290D322F84310D009B11BA /* Tools.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Tools.storyboard; sourceTree = "<group>"; };
 		22290D342F8431B3009B11BA /* ToolsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsViewController.swift; sourceTree = "<group>"; };
@@ -154,6 +167,13 @@
 		22A1B0C0306400000000A001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		22A1B0C0306400000000A003 /* Acknowledgements.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Acknowledgements.txt; sourceTree = "<group>"; };
 		22A1B0C0306400000000A005 /* AcknowledgementsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcknowledgementsController.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000A0B1 /* ImageGridCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGridCell.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000A0B3 /* ImageThumbnails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageThumbnails.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000C001 /* LNKShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LNKShortcuts.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000C002 /* PhotoQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoQueue.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000C003 /* QuickCameraController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCameraController.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000C004 /* OpenQuickCameraIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenQuickCameraIntent.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000C030 /* LNK Widgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "LNK Widgets.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		22BD8B41287A85E800AF53EA /* DataImageController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataImageController.swift; sourceTree = "<group>"; };
 		22CAFBD027543937006D02AA /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		7A1B2C3D4E5F678901234567 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
@@ -167,12 +187,20 @@
 			);
 			target = 225C8327306315FC00A059F9 /* LNK AutoFill */;
 		};
+		22A1B0C0306400000000C032 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 22A1B0C0306400000000C040 /* LNK Widgets */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		2233FE1E2F96C54B00A542B2 /* en.lproj */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = en.lproj; sourceTree = "<group>"; };
 		2233FE212F96C54B00A542B2 /* es.lproj */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = es.lproj; sourceTree = "<group>"; };
 		225C832B306315FC00A059F9 /* LNK AutoFill */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (225C8336306315FC00A059F9 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "LNK AutoFill"; sourceTree = "<group>"; };
+		22A1B0C0306400000000C033 /* LNK Widgets */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (22A1B0C0306400000000C032 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "LNK Widgets"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -196,6 +224,13 @@
 				229F7EC82D9DC09F00180C6B /* FirebaseStorage in Frameworks */,
 				229F7EC02D9DC09F00180C6B /* FirebaseCrashlytics in Frameworks */,
 				229F7EBE2D9DC09F00180C6B /* FirebaseAuth in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		22A1B0C0306400000000C042 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -226,6 +261,8 @@
 				224E8689285F6FCA00F4A575 /* Encryption */,
 				2295C57D2748722E0050FA7D /* Lock_n_Key_Wallet.xcdatamodeld */,
 				225C83A93063337D00A059F9 /* AutoFillSync.swift */,
+				22A1B0C0306400000000C002 /* PhotoQueue.swift */,
+				22A1B0C0306400000000C001 /* LNKShortcuts.swift */,
 				2295C5762748722E0050FA7D /* SceneDelegate.swift */,
 				2295C5742748722E0050FA7D /* AppDelegate.swift */,
 				227FB7A0275FAEBA0013647B /* Reachability.swift */,
@@ -285,6 +322,7 @@
 				222C972327487B8F004C077E /* SettingsController.swift */,
 				228671CF286BA5B60010AEAF /* GeneratePasswordController.swift */,
 				22290D362F844279009B11BA /* PasswordHealthViewController.swift */,
+				22A1B0C0306400000000C003 /* QuickCameraController.swift */,
 				22A1B0C0306400000000A005 /* AcknowledgementsController.swift */,
 				222C972727487CED004C077E /* OpenVaultController.swift */,
 				2274217F2F7DAC250027D985 /* VaultHomeViewController.swift */,
@@ -319,6 +357,7 @@
 			children = (
 				225C83BF3063393200A059F9 /* SharedKeychain.swift */,
 				225C838A3063309900A059F9 /* AppGroup.swift */,
+				22A1B0C0306400000000C004 /* OpenQuickCameraIntent.swift */,
 				225C83A03063334800A059F9 /* AutoFillCache.swift */,
 				225C83A13063334800A059F9 /* PasswordRecord.swift */,
 				225C840C3063438E00A059F9 /* PasswordGenerator.swift */,
@@ -332,6 +371,7 @@
 			children = (
 				2295C5732748722E0050FA7D /* Lock n Key Wallet */,
 				225C832B306315FC00A059F9 /* LNK AutoFill */,
+				22A1B0C0306400000000C033 /* LNK Widgets */,
 				2295C5722748722E0050FA7D /* Products */,
 				366FC2A58726BA3D923BB29A /* Frameworks */,
 				225C838B3063309900A059F9 /* Shared */,
@@ -343,6 +383,7 @@
 			children = (
 				2295C5712748722E0050FA7D /* Lock n Key Wallet.app */,
 				225C8328306315FC00A059F9 /* LNK AutoFill.appex */,
+				22A1B0C0306400000000C030 /* LNK Widgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -412,6 +453,7 @@
 			);
 			dependencies = (
 				225C8334306315FC00A059F9 /* PBXTargetDependency */,
+				22A1B0C0306400000000C044 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2233FE1E2F96C54B00A542B2 /* en.lproj */,
@@ -429,6 +471,28 @@
 			productReference = 2295C5712748722E0050FA7D /* Lock n Key Wallet.app */;
 			productType = "com.apple.product-type.application";
 		};
+		22A1B0C0306400000000C040 /* LNK Widgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 22A1B0C0306400000000C052 /* Build configuration list for PBXNativeTarget "LNK Widgets" */;
+			buildPhases = (
+				22A1B0C0306400000000C041 /* Sources */,
+				22A1B0C0306400000000C042 /* Frameworks */,
+				22A1B0C0306400000000C043 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2233FE1E2F96C54B00A542B2 /* en.lproj */,
+				2233FE212F96C54B00A542B2 /* es.lproj */,
+				22A1B0C0306400000000C033 /* LNK Widgets */,
+			);
+			name = "LNK Widgets";
+			productName = "LNK Widgets";
+			productReference = 22A1B0C0306400000000C030 /* LNK Widgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -445,6 +509,9 @@
 					2295C5702748722E0050FA7D = {
 						CreatedOnToolsVersion = 13.1;
 						LastSwiftMigration = 1340;
+					};
+					22A1B0C0306400000000C040 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
@@ -468,6 +535,7 @@
 			targets = (
 				2295C5702748722E0050FA7D /* Lock n Key Wallet */,
 				225C8327306315FC00A059F9 /* LNK AutoFill */,
+				22A1B0C0306400000000C040 /* LNK Widgets */,
 			);
 		};
 /* End PBXProject section */
@@ -496,6 +564,14 @@
 				22A1B0C0306400000000A004 /* Acknowledgements.txt in Resources */,
 				222384F227517FFF00FBF76A /* DatasViewCell.xib in Resources */,
 				2295C57C2748722E0050FA7D /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		22A1B0C0306400000000C043 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22A1B0C0306400000000C021 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -554,6 +630,10 @@
 				227421842F7DAE280027D985 /* CategoryCardCell.swift in Sources */,
 				7A1B2C3D4E5F678901234568 /* SessionManager.swift in Sources */,
 				225C838C3063309900A059F9 /* AppGroup.swift in Sources */,
+				22A1B0C0306400000000C014 /* OpenQuickCameraIntent.swift in Sources */,
+				22A1B0C0306400000000C013 /* QuickCameraController.swift in Sources */,
+				22A1B0C0306400000000C012 /* PhotoQueue.swift in Sources */,
+				22A1B0C0306400000000C011 /* LNKShortcuts.swift in Sources */,
 				222C972427487B8F004C077E /* SettingsController.swift in Sources */,
 				22BD8B42287A85E800AF53EA /* DataImageController.swift in Sources */,
 				2295C57F2748722E0050FA7D /* Lock_n_Key_Wallet.xcdatamodeld in Sources */,
@@ -590,6 +670,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		22A1B0C0306400000000C041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22A1B0C0306400000000C020 /* OpenQuickCameraIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -597,6 +685,11 @@
 			isa = PBXTargetDependency;
 			target = 225C8327306315FC00A059F9 /* LNK AutoFill */;
 			targetProxy = 225C8333306315FC00A059F9 /* PBXContainerItemProxy */;
+		};
+		22A1B0C0306400000000C044 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 22A1B0C0306400000000C040 /* LNK Widgets */;
+			targetProxy = 22A1B0C0306400000000C031 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -902,6 +995,73 @@
 			};
 			name = Release;
 		};
+		22A1B0C0306400000000C050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2.1.1;
+				DEVELOPMENT_TEAM = SJK4QJY486;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LNK Widgets/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "LNK Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jdev.Lock-n-Key-Wallet.LNK-Widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		22A1B0C0306400000000C051 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2.1.1;
+				DEVELOPMENT_TEAM = SJK4QJY486;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LNK Widgets/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "LNK Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jdev.Lock-n-Key-Wallet.LNK-Widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -928,6 +1088,15 @@
 			buildConfigurations = (
 				2295C5892748722F0050FA7D /* Debug */,
 				2295C58A2748722F0050FA7D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		22A1B0C0306400000000C052 /* Build configuration list for PBXNativeTarget "LNK Widgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				22A1B0C0306400000000C050 /* Debug */,
+				22A1B0C0306400000000C051 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
