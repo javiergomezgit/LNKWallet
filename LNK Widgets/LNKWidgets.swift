@@ -90,7 +90,7 @@ struct QuickCameraWidgetView: View {
 struct QuickCameraControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "QuickCameraControl") {
-            ControlWidgetButton(action: OpenQuickCameraIntent()) {
+            ControlWidgetButton(action: CaptureQuickCameraIntent()) {
                 Label("quickcamera.widget.name", systemImage: "camera.fill")
             }
         }

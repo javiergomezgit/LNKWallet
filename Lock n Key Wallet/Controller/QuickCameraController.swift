@@ -11,7 +11,8 @@ import AVKit
 
 // A camera that saves straight to the vault. It opens without the master password, so it must never
 // show a vault item or a photo already taken: after a shot it only says how many were saved.
-// SceneDelegate shows it in its own window, above the vault and its lock screen.
+// In the app, SceneDelegate shows it in its own window, above the vault and its lock screen. On a
+// locked iPhone it is the whole of LNK Lock Camera, so nothing here may use what extensions can't.
 class QuickCameraController: UIViewController {
 
     // Posted when the camera opens and closes: the lock screen holds Face ID back while it is open
@@ -19,8 +20,10 @@ class QuickCameraController: UIViewController {
     static let didClose = Notification.Name("quickCameraDidClose")
 
     // MARK: — State
-    private let userID: String
-    private let onClose: () -> Void
+    private let hint: String
+    private let save: ((UIImage, @escaping (Bool) -> Void) -> Void)?
+    private let onClose: (() -> Void)?
+    private let openSettings: (() -> Void)?
 
     private let session      = AVCaptureSession()
     private let sessionQueue = DispatchQueue(label: "QuickCamera")  // everything on the session runs here
@@ -41,9 +44,14 @@ class QuickCameraController: UIViewController {
 
     // MARK: — Lifecycle
 
-    init(userID: String, onClose: @escaping () -> Void) {
-        self.userID  = userID
-        self.onClose = onClose
+    // Without save there is nowhere to put photos: the shutter stays off and the hint says why.
+    // Without onClose there is no close button: iOS closes the locked camera itself.
+    init(hint: String, onClose: (() -> Void)? = nil, openSettings: (() -> Void)? = nil,
+         save: ((UIImage, @escaping (Bool) -> Void) -> Void)?) {
+        self.hint         = hint
+        self.onClose      = onClose
+        self.openSettings = openSettings
+        self.save         = save
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -84,6 +92,7 @@ class QuickCameraController: UIViewController {
 
     private func setupButtons() {
         setupIconButton(closeButton, icon: "xmark", label: "quickcamera.close", action: #selector(closeTapped))
+        closeButton.isHidden = onClose == nil
         setupIconButton(flipButton, icon: "arrow.triangle.2.circlepath.camera", label: "quickcamera.flip", action: #selector(flipTapped))
         setupIconButton(flashButton, icon: "bolt.badge.automatic.fill", label: "quickcamera.flash.auto", action: #selector(flashTapped))
 
@@ -104,7 +113,7 @@ class QuickCameraController: UIViewController {
     }
 
     private func setupStatusLabel() {
-        statusLabel.text          = "quickcamera.hint".localized()
+        statusLabel.text          = hint
         statusLabel.font          = .systemFont(ofSize: 14, weight: .medium)
         statusLabel.textColor     = .white
         statusLabel.textAlignment = .center
@@ -168,7 +177,7 @@ class QuickCameraController: UIViewController {
     func close() {
         // Behind any shot still being taken, which is asked for on this same queue
         sessionQueue.async { [session] in session.stopRunning() }
-        onClose()
+        onClose?()
     }
 
     @objc private func shutterTapped() {
@@ -261,7 +270,7 @@ class QuickCameraController: UIViewController {
 
         let ready = input != nil
         DispatchQueue.main.async {
-            self.shutterButton.isEnabled = ready
+            self.shutterButton.isEnabled = ready && self.save != nil
             if !ready { self.statusLabel.text = "quickcamera.unavailable".localized() }
             // The app is portrait only
             if let connection = self.previewLayer.connection, connection.isVideoRotationAngleSupported(90) {
@@ -285,11 +294,15 @@ class QuickCameraController: UIViewController {
     // MARK: — Alert helper
 
     private func showNoAccess() {
+        guard let openSettings = openSettings else {
+            statusLabel.text = "quickcamera.no_access.message".localized()
+            return
+        }
         let alert = UIAlertController(title: "quickcamera.no_access.title".localized(),
                                       message: "quickcamera.no_access.message".localized(),
                                       preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "quickcamera.no_access.settings".localized(), style: .default) { [weak self] _ in
-            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            openSettings()
             self?.close()
         })
         alert.addAction(UIAlertAction(title: "button.cancel".localized(), style: .cancel) { [weak self] _ in
@@ -308,6 +321,6 @@ extension QuickCameraController: AVCapturePhotoCaptureDelegate {
             DispatchQueue.main.async { self.showResult(saved: false) }
             return
         }
-        PhotoQueue.add(image, userID: userID) { self.showResult(saved: $0) }
+        save?(image) { self.showResult(saved: $0) }
     }
 }

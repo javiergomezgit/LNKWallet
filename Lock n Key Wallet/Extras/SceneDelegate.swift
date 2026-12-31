@@ -27,6 +27,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         NotificationCenter.default.addObserver(self, selector: #selector(openQuickCameraIfRequested),
                                                name: QuickCameraRequest.received, object: nil)
         handleURLs(connectionOptions.urlContexts)
+        if QuickCameraRequest.isPending {
+            showPrivacyCover(capturing: false)
+        }
 
         // Wait for the sign-in to reach the shared keychain, or the first callback can be a
         // transient nil that sends a signed-in user back to the sign-in screen
@@ -35,6 +38,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             guard let self = self else { return }
             self.authStateHandle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
                 guard let self = self else { return }
+                if #available(iOS 18.0, *) {
+                    LockedPhotos.setUser(user?.uid)
+                }
                 if user == nil {
                     // Signed out or account deleted: LNK AutoFill must stop offering this vault
                     AutoFillSync.clear()
@@ -60,8 +66,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
-        updatePrivacyCover()
         openQuickCameraIfRequested()
+        updatePrivacyCover()
         (UIApplication.shared.delegate as? AppDelegate)?.whenAuthReady { PhotoQueue.uploadPending() }
     }
 
@@ -71,6 +77,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
+        openQuickCameraIfRequested()
+
         // Picks up items added or removed on another device while the app was in the background
         if Auth.auth().currentUser != nil {
             AutoFillSync.refresh()
@@ -122,13 +130,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // uncover the vault. Without a signed-in user there is no vault to save to: the app opens as usual.
     @objc private func openQuickCameraIfRequested() {
         guard QuickCameraRequest.isPending, let windowScene = window?.windowScene,
-              windowScene.activationState == .foregroundActive else { return }
+              windowScene.activationState != .background else { return }
         (UIApplication.shared.delegate as? AppDelegate)?.whenAuthReady { [weak self] in
             guard let self = self, QuickCameraRequest.isPending else { return }
             QuickCameraRequest.finish()
-            guard self.cameraWindow == nil, let uid = Auth.auth().currentUser?.uid else { return }
+            guard self.cameraWindow == nil, let uid = Auth.auth().currentUser?.uid else {
+                self.updatePrivacyCover()
+                return
+            }
 
-            let camera = QuickCameraController(userID: uid) { [weak self] in self?.closeQuickCamera() }
+            let camera = QuickCameraController(
+                hint: "quickcamera.hint".localized(),
+                onClose: { [weak self] in self?.closeQuickCamera() },
+                openSettings: {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                },
+                save: { PhotoQueue.add($0, userID: uid, completion: $1) })
             let cameraWindow = UIWindow(windowScene: windowScene)
             cameraWindow.windowLevel        = .normal + 1
             cameraWindow.rootViewController = camera
@@ -154,11 +171,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window?.windowScene?.traitCollection.sceneCaptureState == .active
     }
 
-    // Covered while the screen is recorded, mirrored or on AirPlay; uncovered otherwise
+    // Covered while the screen is recorded, mirrored or on AirPlay, and until a requested quick
+    // camera is open, or the lock screen would show for a moment; uncovered otherwise
     private func updatePrivacyCover() {
         if isScreenCaptured {
             showPrivacyCover(capturing: true)
-        } else if window?.windowScene?.activationState == .foregroundActive {
+        } else if window?.windowScene?.activationState == .foregroundActive, !QuickCameraRequest.isPending {
             hidePrivacyCover()
         }
     }
@@ -196,6 +214,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             message.trailingAnchor.constraint(equalTo: cover.trailingAnchor, constant: -32)
         ])
 
+        // iOS adds the lock screen to the window later than this: stay above it anyway
+        cover.layer.zPosition = 1
         window.addSubview(cover)
         privacyCover = cover
     }

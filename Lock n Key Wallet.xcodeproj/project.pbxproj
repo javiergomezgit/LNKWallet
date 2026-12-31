@@ -7,6 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		22A1B0C0306400000000D011 /* LockedPhotos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D001 /* LockedPhotos.swift */; };
+		22A1B0C0306400000000D012 /* PhotoFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D002 /* PhotoFile.swift */; };
+		22A1B0C0306400000000D013 /* PhotoFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D002 /* PhotoFile.swift */; };
+		22A1B0C0306400000000D014 /* QuickCameraController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C003 /* QuickCameraController.swift */; };
+		22A1B0C0306400000000D015 /* OpenQuickCameraIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000C004 /* OpenQuickCameraIntent.swift */; };
+		22A1B0C0306400000000D016 /* Encryption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224E868B285F6FE200F4A575 /* Encryption.swift */; };
+		22A1B0C0306400000000D017 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CAFBD027543937006D02AA /* Extensions.swift */; };
+		22A1B0C0306400000000D018 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220ADAFA274DA9D70030FAAD /* Model.swift */; };
+		22A1B0C0306400000000D021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2295C5802748722F0050FA7D /* Assets.xcassets */; };
+		22A1B0C0306400000000D022 /* LNK Lock Camera.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D030 /* LNK Lock Camera.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		220ADAF9274DA60F0030FAAD /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 220ADAF8274DA60F0030FAAD /* CloudKit.framework */; };
 		220ADAFB274DA9D70030FAAD /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220ADAFA274DA9D70030FAAD /* Model.swift */; };
 		220D757C2870BC88003461D1 /* DataCreditCardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220D757B2870BC88003461D1 /* DataCreditCardController.swift */; };
@@ -86,6 +96,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		22A1B0C0306400000000D031 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2295C5692748722E0050FA7D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 22A1B0C0306400000000D040;
+			remoteInfo = "LNK Lock Camera";
+		};
 		225C8333306315FC00A059F9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2295C5692748722E0050FA7D /* Project object */;
@@ -103,6 +120,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		22A1B0C0306400000000D045 /* Embed ExtensionKit Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				22A1B0C0306400000000D022 /* LNK Lock Camera.appex in Embed ExtensionKit Extensions */,
+			);
+			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		225C833A306315FC00A059F9 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -118,6 +146,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		22A1B0C0306400000000D001 /* LockedPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockedPhotos.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000D002 /* PhotoFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoFile.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000D030 /* LNK Lock Camera.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = "LNK Lock Camera.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		220ADAF8274DA60F0030FAAD /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
 		220ADAFA274DA9D70030FAAD /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
 		220D757B2870BC88003461D1 /* DataCreditCardController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataCreditCardController.swift; sourceTree = "<group>"; };
@@ -180,6 +211,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		22A1B0C0306400000000D032 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 22A1B0C0306400000000D040 /* LNK Lock Camera */;
+		};
 		225C8336306315FC00A059F9 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -197,6 +235,7 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		22A1B0C0306400000000D033 /* LNK Lock Camera */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (22A1B0C0306400000000D032 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "LNK Lock Camera"; sourceTree = "<group>"; };
 		2233FE1E2F96C54B00A542B2 /* en.lproj */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = en.lproj; sourceTree = "<group>"; };
 		2233FE212F96C54B00A542B2 /* es.lproj */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = es.lproj; sourceTree = "<group>"; };
 		225C832B306315FC00A059F9 /* LNK AutoFill */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (225C8336306315FC00A059F9 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "LNK AutoFill"; sourceTree = "<group>"; };
@@ -204,6 +243,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		22A1B0C0306400000000D042 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		225C8325306315FC00A059F9 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -261,6 +307,7 @@
 				224E8689285F6FCA00F4A575 /* Encryption */,
 				2295C57D2748722E0050FA7D /* Lock_n_Key_Wallet.xcdatamodeld */,
 				225C83A93063337D00A059F9 /* AutoFillSync.swift */,
+				22A1B0C0306400000000D001 /* LockedPhotos.swift */,
 				22A1B0C0306400000000C002 /* PhotoQueue.swift */,
 				22A1B0C0306400000000C001 /* LNKShortcuts.swift */,
 				2295C5762748722E0050FA7D /* SceneDelegate.swift */,
@@ -357,6 +404,7 @@
 			children = (
 				225C83BF3063393200A059F9 /* SharedKeychain.swift */,
 				225C838A3063309900A059F9 /* AppGroup.swift */,
+				22A1B0C0306400000000D002 /* PhotoFile.swift */,
 				22A1B0C0306400000000C004 /* OpenQuickCameraIntent.swift */,
 				225C83A03063334800A059F9 /* AutoFillCache.swift */,
 				225C83A13063334800A059F9 /* PasswordRecord.swift */,
@@ -372,6 +420,7 @@
 				2295C5732748722E0050FA7D /* Lock n Key Wallet */,
 				225C832B306315FC00A059F9 /* LNK AutoFill */,
 				22A1B0C0306400000000C033 /* LNK Widgets */,
+				22A1B0C0306400000000D033 /* LNK Lock Camera */,
 				2295C5722748722E0050FA7D /* Products */,
 				366FC2A58726BA3D923BB29A /* Frameworks */,
 				225C838B3063309900A059F9 /* Shared */,
@@ -384,6 +433,7 @@
 				2295C5712748722E0050FA7D /* Lock n Key Wallet.app */,
 				225C8328306315FC00A059F9 /* LNK AutoFill.appex */,
 				22A1B0C0306400000000C030 /* LNK Widgets.appex */,
+				22A1B0C0306400000000D030 /* LNK Lock Camera.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -413,6 +463,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		22A1B0C0306400000000D040 /* LNK Lock Camera */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 22A1B0C0306400000000D052 /* Build configuration list for PBXNativeTarget "LNK Lock Camera" */;
+			buildPhases = (
+				22A1B0C0306400000000D041 /* Sources */,
+				22A1B0C0306400000000D042 /* Frameworks */,
+				22A1B0C0306400000000D043 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2233FE1E2F96C54B00A542B2 /* en.lproj */,
+				2233FE212F96C54B00A542B2 /* es.lproj */,
+				22A1B0C0306400000000D033 /* LNK Lock Camera */,
+			);
+			name = "LNK Lock Camera";
+			productName = "LNK Lock Camera";
+			productReference = 22A1B0C0306400000000D030 /* LNK Lock Camera.appex */;
+			productType = "com.apple.product-type.extensionkit-extension";
+		};
 		225C8327306315FC00A059F9 /* LNK AutoFill */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 225C8337306315FC00A059F9 /* Build configuration list for PBXNativeTarget "LNK AutoFill" */;
@@ -447,6 +519,7 @@
 				2295C56E2748722E0050FA7D /* Frameworks */,
 				2295C56F2748722E0050FA7D /* Resources */,
 				225C833A306315FC00A059F9 /* Embed Foundation Extensions */,
+				22A1B0C0306400000000D045 /* Embed ExtensionKit Extensions */,
 				22AA2339276D261A00E46D1B /* Upload dSYMs to Crashlytics */,
 			);
 			buildRules = (
@@ -454,6 +527,7 @@
 			dependencies = (
 				225C8334306315FC00A059F9 /* PBXTargetDependency */,
 				22A1B0C0306400000000C044 /* PBXTargetDependency */,
+				22A1B0C0306400000000D044 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2233FE1E2F96C54B00A542B2 /* en.lproj */,
@@ -503,6 +577,9 @@
 				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2640;
 				TargetAttributes = {
+					22A1B0C0306400000000D040 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					225C8327306315FC00A059F9 = {
 						CreatedOnToolsVersion = 27.0;
 					};
@@ -536,11 +613,20 @@
 				2295C5702748722E0050FA7D /* Lock n Key Wallet */,
 				225C8327306315FC00A059F9 /* LNK AutoFill */,
 				22A1B0C0306400000000C040 /* LNK Widgets */,
+				22A1B0C0306400000000D040 /* LNK Lock Camera */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		22A1B0C0306400000000D043 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22A1B0C0306400000000D021 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		225C8326306315FC00A059F9 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -605,6 +691,19 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		22A1B0C0306400000000D041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22A1B0C0306400000000D013 /* PhotoFile.swift in Sources */,
+				22A1B0C0306400000000D014 /* QuickCameraController.swift in Sources */,
+				22A1B0C0306400000000D015 /* OpenQuickCameraIntent.swift in Sources */,
+				22A1B0C0306400000000D016 /* Encryption.swift in Sources */,
+				22A1B0C0306400000000D017 /* Extensions.swift in Sources */,
+				22A1B0C0306400000000D018 /* Model.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		225C8324306315FC00A059F9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -630,6 +729,8 @@
 				227421842F7DAE280027D985 /* CategoryCardCell.swift in Sources */,
 				7A1B2C3D4E5F678901234568 /* SessionManager.swift in Sources */,
 				225C838C3063309900A059F9 /* AppGroup.swift in Sources */,
+				22A1B0C0306400000000D012 /* PhotoFile.swift in Sources */,
+				22A1B0C0306400000000D011 /* LockedPhotos.swift in Sources */,
 				22A1B0C0306400000000C014 /* OpenQuickCameraIntent.swift in Sources */,
 				22A1B0C0306400000000C013 /* QuickCameraController.swift in Sources */,
 				22A1B0C0306400000000C012 /* PhotoQueue.swift in Sources */,
@@ -681,6 +782,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		22A1B0C0306400000000D044 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 22A1B0C0306400000000D040 /* LNK Lock Camera */;
+			targetProxy = 22A1B0C0306400000000D031 /* PBXContainerItemProxy */;
+		};
 		225C8334306315FC00A059F9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 225C8327306315FC00A059F9 /* LNK AutoFill */;
@@ -713,6 +819,75 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		22A1B0C0306400000000D050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2.1.1;
+				DEVELOPMENT_TEAM = SJK4QJY486;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LNK Lock Camera/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "LNK Camera";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera and album to obtain images to securely store";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jdev.Lock-n-Key-Wallet.LNK-Lock-Camera";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		22A1B0C0306400000000D051 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2.1.1;
+				DEVELOPMENT_TEAM = SJK4QJY486;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LNK Lock Camera/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "LNK Camera";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera and album to obtain images to securely store";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jdev.Lock-n-Key-Wallet.LNK-Lock-Camera";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		225C8338306315FC00A059F9 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1065,6 +1240,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		22A1B0C0306400000000D052 /* Build configuration list for PBXNativeTarget "LNK Lock Camera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				22A1B0C0306400000000D050 /* Debug */,
+				22A1B0C0306400000000D051 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		225C8337306315FC00A059F9 /* Build configuration list for PBXNativeTarget "LNK AutoFill" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

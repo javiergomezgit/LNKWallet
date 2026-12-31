@@ -35,6 +35,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             UserDefaults.standard.synchronize()
         }
 
+        if #available(iOS 18.0, *) {
+            LockedPhotos.startCollecting()
+        }
+
         shareAuthWithAutoFill { [weak self] in
             self?.markAuthReady()
         }

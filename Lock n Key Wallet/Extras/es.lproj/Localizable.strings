@@ -281,6 +281,8 @@
 "quickcamera.widget.name" = "Cámara LNK";
 "quickcamera.widget.description" = "Toma una foto que va directo a tu bóveda.";
 "quickcamera.hint" = "Las fotos van directo a tu bóveda";
+"quickcamera.locked.hint" = "Las fotos pasan a tu bóveda cuando abras LNK Wallet";
+"quickcamera.locked.sign_in" = "Abre LNK Wallet e inicia sesión para usar esta cámara";
 "quickcamera.saved" = "Guardadas: %d";
 "quickcamera.failed" = "Esa foto no se guardó. Intenta de nuevo.";
 "quickcamera.unavailable" = "La cámara no está disponible.";

@@ -99,34 +99,3 @@ enum ImageThumbnails {
         "\(userID)/\(nameData)" as NSString
     }
 }
-
-// Photos saved without a title are named after the moment they were added. No "/" or ".", which
-// sanitizeNameForDB() replaces, and it sorts by date as plain text.
-enum ImageName {
-
-    private static let formatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale     = Locale(identifier: "en_US_POSIX")
-        formatter.calendar   = Calendar(identifier: .gregorian)
-        formatter.dateFormat = "yyyy-MM-dd HH-mm-ss"
-        return formatter
-    }()
-
-    static func fromDate(_ date: Date = Date()) -> String {
-        formatter.string(from: date)
-    }
-
-    static func isDate(_ name: String) -> Bool {
-        name.range(of: #"^\d{4}-\d{2}-\d{2} \d{2}-\d{2}-\d{2}$"#, options: .regularExpression) != nil
-    }
-
-    // Album order: photos named by date first, newest at the top, then titled ones alphabetically
-    static func albumOrder(_ first: String, _ second: String) -> Bool {
-        switch (isDate(first), isDate(second)) {
-        case (true, true):   return first > second
-        case (true, false):  return true
-        case (false, true):  return false
-        case (false, false): return first.localizedStandardCompare(second) == .orderedAscending
-        }
-    }
-}

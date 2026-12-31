@@ -14,8 +14,7 @@ import FirebaseAuth
 enum PhotoQueue {
 
     private static let work = DispatchQueue(label: "PhotoQueue", qos: .userInitiated)
-    private static var lastDate    = Date.distantPast  // work queue only
-    private static var isUploading = false             // main only
+    private static var isUploading = false  // main only
 
     private static let root = FileManager.default
         .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -23,28 +22,34 @@ enum PhotoQueue {
 
     // Keeps the photo on this device and starts uploading. Completes on main; true once it is safe here.
     static func add(_ image: UIImage, userID: String, completion: @escaping (Bool) -> Void) {
-        work.async {
-            // Two shots in the same second must not share a name, or one would replace the other
-            var date = Date()
-            if date.timeIntervalSince(lastDate) < 1 { date = lastDate.addingTimeInterval(1) }
-            lastDate = date
+        excludeFromBackup()
+        PhotoFile.write(image, to: folder(userID: userID)) { stored in
+            completion(stored)
+            uploadPending()
+        }
+    }
 
-            var stored = false
-            if let encrypted = Encryption.shared.encryptImage(oldImage: image, lengthKey: 10) {
+    // Copies in the photos of a locked-camera session, one folder per user. True when all are safe
+    // here. Doing it twice is harmless: a photo keeps its name, so it replaces itself.
+    static func adopt(from session: URL) -> Bool {
+        excludeFromBackup()
+        let files = FileManager.default
+        guard let users = try? files.contentsOfDirectory(at: session, includingPropertiesForKeys: nil) else { return false }
+        var allCopied = true
+        for user in users {
+            for photo in PhotoFile.all(in: user) {
                 do {
-                    let folder = try makeFolder(userID: userID)
-                    try encrypted.write(to: folder.appendingPathComponent(ImageName.fromDate(date)),
-                                        options: [.atomic, .completeFileProtectionUnlessOpen])
-                    stored = true
+                    let folder = folder(userID: user.lastPathComponent)
+                    try files.createDirectory(at: folder, withIntermediateDirectories: true)
+                    try Data(contentsOf: photo).write(to: folder.appendingPathComponent(photo.lastPathComponent),
+                                                      options: [.atomic, .completeFileProtectionUnlessOpen])
                 } catch {
-                    print("Keeping a photo for upload failed: \((error as NSError).code)")
+                    print("Collecting a photo failed: \((error as NSError).code)")
+                    allCopied = false
                 }
             }
-            DispatchQueue.main.async {
-                completion(stored)
-                uploadPending()
-            }
         }
+        return allCopied
     }
 
     // Uploads what is waiting, oldest first. Stops at the first failure; runs again when the app
@@ -76,24 +81,19 @@ enum PhotoQueue {
     // MARK: — Files
 
     static func pending(userID: String) -> [URL] {
-        let files = try? FileManager.default.contentsOfDirectory(at: folder(userID: userID), includingPropertiesForKeys: nil)
-        return (files ?? [])
-            .filter { ImageName.isDate($0.lastPathComponent) }
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+        PhotoFile.all(in: folder(userID: userID))
     }
 
     private static func folder(userID: String) -> URL {
         root.appendingPathComponent(userID, isDirectory: true)
     }
 
-    private static func makeFolder(userID: String) throws -> URL {
-        let folder = folder(userID: userID)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    private static func excludeFromBackup() {
+        try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         var noBackup = URLResourceValues()
         noBackup.isExcludedFromBackup = true
         var url = root
-        try url.setResourceValues(noBackup)
-        return folder
+        try? url.setResourceValues(noBackup)
     }
 
     // MARK: — Upload

@@ -21,6 +21,24 @@ struct OpenQuickCameraIntent: AppIntent {
     }
 }
 
+// The Control Center, Lock Screen and Action button version. iOS runs it in the app when the phone
+// is unlocked and opens LNK Lock Camera when it is locked. Compiled into the app and both extensions.
+@available(iOS 18.0, *)
+struct CaptureQuickCameraIntent: CameraCaptureIntent {
+    // Readable on a locked phone, so it holds nothing but the account photos belong to
+    struct AppContext: Codable, Sendable {
+        let userID: String
+    }
+
+    static let title: LocalizedStringResource = "quickcamera.widget.name"
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        QuickCameraRequest.send()
+        return .result()
+    }
+}
+
 enum QuickCameraRequest {
     // Widgets hand this to the app directly, so the scheme isn't registered for other apps to open
     static let url = URL(string: "lnkwallet://camera")!
