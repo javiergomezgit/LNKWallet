@@ -20,6 +20,7 @@ class DataImageController: UIViewController {
     var secretKey        = ""
     var creationDate     = 0
     var user = Auth.auth().currentUser
+    private var hasNewPhoto = false  // picked or taken on this screen, not the stored one
 
     // MARK: — Lifecycle
 
@@ -102,38 +103,57 @@ class DataImageController: UIViewController {
 
     private func saveDataImage() {
         guard verifyFields() else { return }
-        guard let encrypted = encryptImage() else {
-            showAlert(title: "alert.error.title".localized(), message: "alert.error.store_image.message".localized())
+        // The title is optional: without one the photo is named after the date and time
+        let title = titleTextField.text!.sanitizeNameForDB()
+        let name  = title.isEmpty ? ImageName.fromDate() : title
+        storePhoto(name: name) {
+            self.dismiss(animated: true)
+        }
+    }
+
+    private func updateDataImage() {
+        // Nothing new to store. Saving what's on screen could replace the photo with the placeholder
+        guard hasNewPhoto else {
+            dismiss(animated: true)
             return
         }
-        DispatchQueue.main.async {
-            DBManager.shared.saveEncryptedDataImage(
-                nameOfData: self.titleTextField.text!.sanitizeNameForDB(),
-                lnkData: encrypted,
-                userID: self.user!.uid) { [weak self] success in
-                guard let self = self, success else { return }
-                NotificationCenter.default.post(name: .vaultDidChange, object: nil)
+        storePhoto(name: nameData) {
+            self.showAlert(title: "alert.updated.title".localized(), message: "dataimage.updated.message".localized()) {
                 self.dismiss(animated: true)
             }
         }
     }
 
-    private func updateDataImage() {
-        guard let encrypted = encryptImage() else {
-            showAlert(title: "alert.error.title".localized(), message: "alert.error.store_image.message".localized())
-            return
-        }
-        DispatchQueue.main.async {
-            DBManager.shared.saveEncryptedDataImage(
-                nameOfData: self.titleTextField.text!.sanitizeNameForDB(),
-                lnkData: encrypted,
-                userID: self.user!.uid) { [weak self] success in
-                guard let self = self, success else { return }
-                NotificationCenter.default.post(name: .vaultDidChange, object: nil)
-                self.showAlert(title: "alert.updated.title".localized(), message: "dataimage.updated.message".localized()) {
-                    self.dismiss(animated: true)
+    // A full-size photo takes a moment to prepare and upload, so that runs off the main thread
+    // behind a spinner. The completion runs on main, only after the photo is stored.
+    private func storePhoto(name: String, completion: @escaping () -> Void) {
+        guard let image = imageView.image, let uid = user?.uid else { return }
+        let saveBtn = navigationItem.rightBarButtonItem
+        let spinner = UIActivityIndicatorView(style: .medium)
+        spinner.startAnimating()
+        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: spinner)
+        view.isUserInteractionEnabled     = false
+
+        let finish: (Bool) -> Void = { success in
+            DispatchQueue.main.async {
+                self.navigationItem.rightBarButtonItem = saveBtn
+                self.view.isUserInteractionEnabled     = true
+                guard success else {
+                    self.showAlert(title: "alert.error.title".localized(), message: "alert.error.store_image.message".localized())
+                    return
                 }
+                ImageThumbnails.remove(nameData: name, userID: uid)
+                NotificationCenter.default.post(name: .vaultDidChange, object: nil)
+                completion()
             }
+        }
+
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard let encrypted = Encryption.shared.encryptImage(oldImage: image, lengthKey: 10) else {
+                finish(false)
+                return
+            }
+            DBManager.shared.saveEncryptedDataImage(nameOfData: name, lnkData: encrypted, userID: uid, completion: finish)
         }
     }
 
@@ -154,18 +174,11 @@ class DataImageController: UIViewController {
     // MARK: — Validation
 
     private func verifyFields() -> Bool {
-        if titleTextField.text?.isEmpty == true {
-            showAlert(title: "alert.missing_title.title".localized(), message: "alert.missing_title.image.message".localized())
+        if !hasNewPhoto {
+            showAlert(title: "alert.missing_photo.title".localized(), message: "alert.missing_photo.message".localized())
             return false
         }
         return true
-    }
-
-    // MARK: — Encryption
-
-    private func encryptImage() -> Data? {
-        let image = imageView.image ?? UIImage(named: "LogoIcon")!
-        return Encryption.shared.encryptImage(oldImage: image, lengthKey: 10)
     }
 
     // MARK: — Alert helper
@@ -188,15 +201,15 @@ extension DataImageController: UIImagePickerControllerDelegate, UINavigationCont
     func imagePickerController(_ picker: UIImagePickerController,
                                didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
         picker.dismiss(animated: true)
-        guard let selected = info[.editedImage] as? UIImage else { return }
+        guard let selected = info[.originalImage] as? UIImage else { return }
         imageView.image = selected
+        hasNewPhoto     = true
     }
 
     func presentCamera() {
         let vc = UIImagePickerController()
         vc.sourceType  = .camera
         vc.delegate    = self
-        vc.allowsEditing = true
         present(vc, animated: true)
     }
 
@@ -204,7 +217,6 @@ extension DataImageController: UIImagePickerControllerDelegate, UINavigationCont
         let vc = UIImagePickerController()
         vc.sourceType  = .photoLibrary
         vc.delegate    = self
-        vc.allowsEditing = true
         present(vc, animated: true)
     }
 }

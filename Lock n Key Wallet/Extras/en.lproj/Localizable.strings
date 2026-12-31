@@ -191,11 +191,12 @@
 /* Data Image */
 "dataimage.title.new" = "New Image";
 "dataimage.title" = "Image";
-"dataimage.placeholder.title" = "Image title";
+"dataimage.placeholder.title" = "Title (optional)";
 "alert.error.store_image.message" = "There was an error storing your image. Try again later.";
 "dataimage.updated.message" = "Your image has been updated.";
 "alert.error.download_image.message" = "There was an error downloading your image. Try again later.";
-"alert.missing_title.image.message" = "Please give this image a title.";
+"alert.missing_photo.title" = "No Photo";
+"alert.missing_photo.message" = "Take a photo or choose one from your library first.";
 
 /* Tools */
 "tools.title" = "Tools";

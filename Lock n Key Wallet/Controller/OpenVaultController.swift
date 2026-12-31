@@ -28,6 +28,12 @@ class OpenVaultController: UIViewController {
         ("filter.notes", "type_3")
     ]
 
+    // MARK: - Album
+    // Images show as a photo grid in place of the list
+    private lazy var albumView = UICollectionView(frame: .zero, collectionViewLayout: albumLayout())
+    private let albumRefreshControl = UIRefreshControl()
+    private var showsAlbum: Bool { preFilterType == VaultCategory.images.typeKey }
+
     // MARK: - Data
     let refreshControl = UIRefreshControl()
     private var lnkDatas: [LNKData] = []
@@ -42,6 +48,7 @@ class OpenVaultController: UIViewController {
         setupNavBar()
         setupFilterChips()
         setupTableView()
+        setupAlbumView()
         updateNavTitle()
         configureSecurity()
         NotificationCenter.default.addObserver(self, selector: #selector(vaultDidChange),
@@ -153,10 +160,9 @@ class OpenVaultController: UIViewController {
     @objc private func filterChipTapped(_ sender: UIButton) {
         let option = filterOptions[sender.tag]
         preFilterType = option.type
-        filteredDatas = option.type == nil ? lnkDatas : lnkDatas.filter { $0.typeData == option.type }
         updateNavTitle()
         styleChips()
-        tableView.reloadData()
+        applyFilter()
     }
 
     // MARK: - Table View
@@ -183,30 +189,76 @@ class OpenVaultController: UIViewController {
         ])
     }
 
+    // MARK: - Album View
+    private func setupAlbumView() {
+        albumView.register(ImageGridCell.self, forCellWithReuseIdentifier: ImageGridCell.identifier)
+        albumView.backgroundColor      = .backgroundPrimary
+        albumView.alwaysBounceVertical = true
+        albumView.delegate             = self
+        albumView.dataSource           = self
+        albumView.isHidden             = !showsAlbum
+        tableView.isHidden             = showsAlbum
+
+        albumRefreshControl.addTarget(self, action: #selector(refreshTable), for: .valueChanged)
+        albumView.refreshControl = albumRefreshControl
+
+        albumView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(albumView)
+        NSLayoutConstraint.activate([
+            albumView.topAnchor.constraint(equalTo: tableView.topAnchor),
+            albumView.leadingAnchor.constraint(equalTo: tableView.leadingAnchor),
+            albumView.trailingAnchor.constraint(equalTo: tableView.trailingAnchor),
+            albumView.bottomAnchor.constraint(equalTo: tableView.bottomAnchor),
+        ])
+    }
+
+    // Square photos, three across on iPhone and more on wider screens
+    private func albumLayout() -> UICollectionViewLayout {
+        UICollectionViewCompositionalLayout { _, environment in
+            let columns = max(3, Int(environment.container.effectiveContentSize.width / 150))
+            let item    = NSCollectionLayoutItem(layoutSize: .init(widthDimension: .fractionalWidth(1 / CGFloat(columns)),
+                                                                   heightDimension: .fractionalHeight(1)))
+            let group   = NSCollectionLayoutGroup.horizontal(
+                layoutSize: .init(widthDimension: .fractionalWidth(1),
+                                  heightDimension: .fractionalWidth(1 / CGFloat(columns))),
+                repeatingSubitem: item, count: columns)
+            group.interItemSpacing = .fixed(2)
+            let section = NSCollectionLayoutSection(group: group)
+            section.interGroupSpacing = 2
+            return section
+        }
+    }
+
     // MARK: - Data
+    // Applies the selected chip and the search text together
+    private func applyFilter() {
+        let searchText = searchController.searchBar.text ?? ""
+        filteredDatas = lnkDatas.filter {
+            (preFilterType == nil || $0.typeData == preFilterType) &&
+            (searchText.isEmpty || $0.nameData.range(of: searchText, options: .caseInsensitive) != nil)
+        }
+        if showsAlbum {
+            filteredDatas.sort { ImageName.albumOrder($0.nameData, $1.nameData) }
+        }
+        tableView.isHidden = showsAlbum
+        albumView.isHidden = !showsAlbum
+        tableView.reloadData()
+        albumView.reloadData()
+    }
+
     private func getAllDatas() {
         if let preloaded = preloadedItems {
                 lnkDatas      = preloaded
-                filteredDatas  = preloaded
-                tableView.reloadData()
+                applyFilter()
                 updateUI()
                 return
             }
         DBManager.shared.getAllDatas(userID: Auth.auth().currentUser!.uid) { result in
-            self.lnkDatas.removeAll()
-            self.filteredDatas.removeAll()
             self.refreshControl.endRefreshing()
+            self.albumRefreshControl.endRefreshing()
 
-            guard let result else {
-                self.updateUI()
-                return
-            }
-
-            self.lnkDatas = result
-            self.filteredDatas = self.preFilterType == nil
-                ? result
-                : result.filter { $0.typeData == self.preFilterType }
-            self.tableView.reloadData()
+            self.lnkDatas = result ?? []
+            self.applyFilter()
             self.updateUI()
         }
     }
@@ -257,8 +309,10 @@ extension OpenVaultController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        let model = filteredDatas[indexPath.row]
-        
+        openItem(filteredDatas[indexPath.row])
+    }
+
+    private func openItem(_ model: LNKData) {
         // Record last accessed
         recordAccess(for: model)
 
@@ -303,36 +357,37 @@ extension OpenVaultController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         guard editingStyle == .delete else { return }
-        let lnkData = filteredDatas[indexPath.row]
+        confirmDelete(filteredDatas[indexPath.row])
+    }
 
+    private func confirmDelete(_ lnkData: LNKData) {
         let alert = UIAlertController(
             title: "vault.delete_confirm.title".localized(),
             message: "vault.delete_confirm.message".localized(with: lnkData.nameData),
             preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "button.delete".localized(), style: .destructive) { [weak self] _ in
-            self?.deleteItem(lnkData, at: indexPath, in: tableView)
+            self?.deleteItem(lnkData)
         })
-        alert.addAction(UIAlertAction(title: "button.cancel".localized(), style: .cancel) { _ in
-            tableView.setEditing(false, animated: true)
+        alert.addAction(UIAlertAction(title: "button.cancel".localized(), style: .cancel) { [weak self] _ in
+            self?.tableView.setEditing(false, animated: true)
         })
         present(alert, animated: true)
     }
 
-    private func deleteItem(_ lnkData: LNKData, at indexPath: IndexPath, in tableView: UITableView) {
-        DBManager.shared.deleteIndividualData(userID: Auth.auth().currentUser!.uid, lnkData: lnkData) { [weak self] deleted in
+    private func deleteItem(_ lnkData: LNKData) {
+        let uid = Auth.auth().currentUser!.uid
+        DBManager.shared.deleteIndividualData(userID: uid, lnkData: lnkData) { [weak self] deleted in
             guard deleted else { return }
             if lnkData.typeData == PasswordRecord.typeKey {
                 AutoFillSync.refresh()
             }
+            ImageThumbnails.remove(nameData: lnkData.nameData, userID: uid)
             DispatchQueue.main.async {
                 guard let self = self else { return }
-                if let row = self.filteredDatas.firstIndex(where: { $0.nameData == lnkData.nameData }) {
-                    self.filteredDatas.remove(at: row)
-                    tableView.deleteRows(at: [IndexPath(row: row, section: indexPath.section)], with: .fade)
-                }
-                if let index = self.lnkDatas.firstIndex(where: { $0.nameData == lnkData.nameData }) {
-                    self.lnkDatas.remove(at: index)
-                }
+                self.lnkDatas.removeAll { $0.nameData == lnkData.nameData }
+                self.applyFilter()
+                // In the album the photo just disappears, as in Photos
+                if self.showsAlbum { return }
 
                 let alert = UIAlertController(title: "alert.deleted.title".localized(), message: "alert.deleted.message".localized(), preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: "button.ok".localized(), style: .default) { _ in
@@ -344,17 +399,44 @@ extension OpenVaultController: UITableViewDelegate, UITableViewDataSource {
     }
 }
 
+// MARK: - UICollectionViewDelegate & DataSource
+extension OpenVaultController: UICollectionViewDelegate, UICollectionViewDataSource {
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        showsAlbum ? filteredDatas.count : 0
+    }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ImageGridCell.identifier, for: indexPath) as! ImageGridCell
+        if let uid = Auth.auth().currentUser?.uid {
+            cell.configure(nameData: filteredDatas[indexPath.item].nameData, userID: uid)
+        }
+        return cell
+    }
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        collectionView.deselectItem(at: indexPath, animated: true)
+        openItem(filteredDatas[indexPath.item])
+    }
+
+    // Long press to delete; the list uses swipe
+    func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemsAt indexPaths: [IndexPath], point: CGPoint) -> UIContextMenuConfiguration? {
+        guard let indexPath = indexPaths.first else { return nil }
+        let lnkData = filteredDatas[indexPath.item]
+        return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
+            UIMenu(title: lnkData.nameData, children: [
+                UIAction(title: "button.delete".localized(), image: UIImage(systemName: "trash"), attributes: .destructive) { _ in
+                    self?.confirmDelete(lnkData)
+                }
+            ])
+        })
+    }
+}
+
 // MARK: - UISearchResultsUpdating
 extension OpenVaultController: UISearchResultsUpdating, UISearchControllerDelegate {
 
     func updateSearchResults(for searchController: UISearchController) {
-        filterContentForSearchText(searchController.searchBar.text ?? "")
-    }
-
-    func filterContentForSearchText(_ searchText: String) {
-        filteredDatas = searchText.isEmpty
-            ? lnkDatas
-            : lnkDatas.filter { $0.nameData.range(of: searchText, options: .caseInsensitive) != nil }
-        tableView.reloadData()
+        applyFilter()
     }
 }

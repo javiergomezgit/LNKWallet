@@ -14,6 +14,8 @@
 		222384C7274D361D00FBF76A /* MasterPasswordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222384C6274D361D00FBF76A /* MasterPasswordController.swift */; };
 		222384EE2751793700FBF76A /* DBManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222384ED2751793700FBF76A /* DBManager.swift */; };
 		222384F127517FFF00FBF76A /* DatasViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222384EF27517FFF00FBF76A /* DatasViewCell.swift */; };
+		22A1B0C0306400000000A0B4 /* ImageThumbnails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A0B3 /* ImageThumbnails.swift */; };
+		22A1B0C0306400000000A0B2 /* ImageGridCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000A0B1 /* ImageGridCell.swift */; };
 		222384F227517FFF00FBF76A /* DatasViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 222384F027517FFF00FBF76A /* DatasViewCell.xib */; };
 		22290D332F84310D009B11BA /* Tools.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 22290D322F84310D009B11BA /* Tools.storyboard */; };
 		22290D352F8431B6009B11BA /* ToolsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22290D342F8431B3009B11BA /* ToolsViewController.swift */; };
@@ -108,6 +110,8 @@
 		222384C6274D361D00FBF76A /* MasterPasswordController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterPasswordController.swift; sourceTree = "<group>"; };
 		222384ED2751793700FBF76A /* DBManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DBManager.swift; sourceTree = "<group>"; };
 		222384EF27517FFF00FBF76A /* DatasViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatasViewCell.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000A0B3 /* ImageThumbnails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageThumbnails.swift; sourceTree = "<group>"; };
+		22A1B0C0306400000000A0B1 /* ImageGridCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGridCell.swift; sourceTree = "<group>"; };
 		222384F027517FFF00FBF76A /* DatasViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DatasViewCell.xib; sourceTree = "<group>"; };
 		22290D322F84310D009B11BA /* Tools.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Tools.storyboard; sourceTree = "<group>"; };
 		22290D342F8431B3009B11BA /* ToolsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsViewController.swift; sourceTree = "<group>"; };
@@ -227,6 +231,7 @@
 				227FB7A0275FAEBA0013647B /* Reachability.swift */,
 				22CAFBD027543937006D02AA /* Extensions.swift */,
 				7A1B2C3D4E5F678901234567 /* SessionManager.swift */,
+				22A1B0C0306400000000A0B3 /* ImageThumbnails.swift */,
 			);
 			path = Extras;
 			sourceTree = "<group>";
@@ -258,6 +263,7 @@
 			children = (
 				227421852F7DAE530027D985 /* RecentItemCell.swift */,
 				222384EF27517FFF00FBF76A /* DatasViewCell.swift */,
+				22A1B0C0306400000000A0B1 /* ImageGridCell.swift */,
 				227421832F7DAE030027D985 /* CategoryCardCell.swift */,
 				222C97162748772D004C077E /* Storyboards */,
 				222384F32751800400FBF76A /* xib */,
@@ -572,6 +578,8 @@
 				22CAFBD127543937006D02AA /* Extensions.swift in Sources */,
 				22290D352F8431B6009B11BA /* ToolsViewController.swift in Sources */,
 				222384F127517FFF00FBF76A /* DatasViewCell.swift in Sources */,
+				22A1B0C0306400000000A0B4 /* ImageThumbnails.swift in Sources */,
+				22A1B0C0306400000000A0B2 /* ImageGridCell.swift in Sources */,
 				227FB7A1275FAEBA0013647B /* Reachability.swift in Sources */,
 				227421822F7DAD550027D985 /* VaultCategory.swift in Sources */,
 				2295C5772748722E0050FA7D /* SceneDelegate.swift in Sources */,

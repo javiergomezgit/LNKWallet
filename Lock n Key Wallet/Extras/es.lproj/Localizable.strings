@@ -191,11 +191,12 @@
 /* Data Image */
 "dataimage.title.new" = "Nueva imagen";
 "dataimage.title" = "Imagen";
-"dataimage.placeholder.title" = "Título de la imagen";
+"dataimage.placeholder.title" = "Título (opcional)";
 "alert.error.store_image.message" = "Hubo un error al guardar tu imagen. Intenta más tarde.";
 "dataimage.updated.message" = "Tu imagen ha sido actualizada.";
 "alert.error.download_image.message" = "Hubo un error al descargar tu imagen. Intenta más tarde.";
-"alert.missing_title.image.message" = "Por favor asigna un título a esta imagen.";
+"alert.missing_photo.title" = "Sin foto";
+"alert.missing_photo.message" = "Primero toma una foto o elige una de tu fototeca.";
 
 /* Tools */
 "tools.title" = "Herramientas";
