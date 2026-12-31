@@ -13,6 +13,7 @@ class ImageGridCell: UICollectionViewCell {
 
     private let imageView       = UIImageView()
     private let placeholderView = UIImageView(image: UIImage(systemName: "photo.fill"))
+    private let selectionView   = UIImageView()
     private var nameData        = ""
 
     override init(frame: CGRect) {
@@ -25,7 +26,12 @@ class ImageGridCell: UICollectionViewCell {
         imageView.contentMode       = .scaleAspectFill
         imageView.clipsToBounds     = true
 
-        [placeholderView, imageView].forEach {
+        selectionView.isHidden            = true
+        selectionView.layer.shadowOpacity = 0.4
+        selectionView.layer.shadowRadius  = 2
+        selectionView.layer.shadowOffset  = .zero
+
+        [placeholderView, imageView, selectionView].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
             contentView.addSubview($0)
         }
@@ -38,7 +44,12 @@ class ImageGridCell: UICollectionViewCell {
             imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
             imageView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
             imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor)
+            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+
+            selectionView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -6),
+            selectionView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -6),
+            selectionView.widthAnchor.constraint(equalToConstant: 24),
+            selectionView.heightAnchor.constraint(equalToConstant: 24)
         ])
 
         isAccessibilityElement = true
@@ -53,6 +64,18 @@ class ImageGridCell: UICollectionViewCell {
         super.prepareForReuse()
         nameData        = ""
         imageView.image = nil
+        placeholderView.isHidden = false
+    }
+
+    // A circle on every photo while selecting, with a check on the selected ones
+    override func updateConfiguration(using state: UICellConfigurationState) {
+        super.updateConfiguration(using: state)
+        let isChecked = state.isEditing && state.isSelected
+        selectionView.isHidden = !state.isEditing
+        selectionView.image    = UIImage(systemName: isChecked ? "checkmark.circle.fill" : "circle")?
+            .applyingSymbolConfiguration(isChecked ? .init(paletteColors: [.white, .accentImages]) : .init(paletteColors: [.white]))
+        imageView.alpha        = isChecked ? 0.6 : 1
+        accessibilityTraits    = isChecked ? [.image, .button, .selected] : [.image, .button]
     }
 
     func configure(nameData: String, userID: String) {
@@ -63,6 +86,8 @@ class ImageGridCell: UICollectionViewCell {
             // The cell may be showing another photo by the time this one arrives
             guard let self = self, self.nameData == nameData else { return }
             self.imageView.image = thumbnail
+            // It would show through a dimmed, selected photo
+            self.placeholderView.isHidden = thumbnail != nil
         }
     }
 }

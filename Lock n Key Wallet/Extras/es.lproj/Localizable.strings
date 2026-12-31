@@ -295,3 +295,13 @@
 "quickcamera.no_access.title" = "Se necesita acceso a la cámara";
 "quickcamera.no_access.message" = "Permite que LNK Wallet use la cámara en Ajustes.";
 "quickcamera.no_access.settings" = "Abrir Ajustes";
+
+// MARK: - Album selection
+"album.select" = "Seleccionar";
+"album.select_all" = "Seleccionar todo";
+"album.deselect_all" = "Deseleccionar todo";
+"album.selected_count" = "Seleccionadas: %d";
+"album.delete_confirm.title" = "Eliminar fotos seleccionadas";
+"album.delete_confirm.message" = "Fotos por eliminar: %d. Esta acción no se puede deshacer.";
+"album.delete_failed.title" = "Algunas fotos no se eliminaron";
+"album.delete_failed.message" = "Fotos que siguen en tu bóveda: %d. Revisa tu conexión e intenta de nuevo.";

@@ -33,6 +33,13 @@ class OpenVaultController: UIViewController {
     private lazy var albumView = UICollectionView(frame: .zero, collectionViewLayout: albumLayout())
     private let albumRefreshControl = UIRefreshControl()
     private var showsAlbum: Bool { preFilterType == VaultCategory.images.typeKey }
+    private var selectedNames = Set<String>()  // while selecting photos
+    private var deletingNames = Set<String>()  // confirmed, on their way out of the vault
+    private var addButton: UIBarButtonItem?
+    private lazy var selectButton = UIBarButtonItem(title: "album.select".localized(), style: .plain, target: self, action: #selector(selectTapped))
+    private lazy var cancelButton = UIBarButtonItem(title: "button.cancel".localized(), style: .plain, target: self, action: #selector(cancelSelectingTapped))
+    private lazy var selectAllButton = UIBarButtonItem(title: "album.select_all".localized(), style: .plain, target: self, action: #selector(selectAllTapped))
+    private lazy var trashButton  = UIBarButtonItem(barButtonSystemItem: .trash, target: self, action: #selector(deleteSelectedTapped))
 
     // MARK: - Data
     let refreshControl = UIRefreshControl()
@@ -49,6 +56,7 @@ class OpenVaultController: UIViewController {
         setupFilterChips()
         setupTableView()
         setupAlbumView()
+        setupSelection()
         updateNavTitle()
         configureSecurity()
         NotificationCenter.default.addObserver(self, selector: #selector(vaultDidChange),
@@ -58,6 +66,12 @@ class OpenVaultController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         getAllDatas()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        // The toolbar belongs to the navigation controller and would stay on the next screen
+        if albumView.isEditing { endSelecting() }
     }
 
     // MARK: - Nav Bar
@@ -84,6 +98,7 @@ class OpenVaultController: UIViewController {
         let menu = UIMenu(title: "menu.store_info".localized(), options: .displayInline, children: [passwordItem, creditCardItem, imageItem, secureNote])
         let rightButtonItem = UIBarButtonItem(image: UIImage(systemName: "plus"), primaryAction: nil, menu: menu)
         rightButtonItem.tintColor = .accentBrand
+        addButton = rightButtonItem
         navigationItem.rightBarButtonItem = rightButtonItem
     }
 
@@ -159,6 +174,7 @@ class OpenVaultController: UIViewController {
 
     @objc private func filterChipTapped(_ sender: UIButton) {
         let option = filterOptions[sender.tag]
+        if albumView.isEditing { endSelecting() }
         preFilterType = option.type
         updateNavTitle()
         styleChips()
@@ -229,11 +245,119 @@ class OpenVaultController: UIViewController {
         }
     }
 
+    // MARK: - Selecting photos
+    private func setupSelection() {
+        albumView.allowsMultipleSelectionDuringEditing = true
+        [selectButton, cancelButton, selectAllButton].forEach { $0.tintColor = .accentBrand }
+        trashButton.tintColor = .systemRed
+        toolbarItems = [selectAllButton, UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil), trashButton]
+    }
+
+    private func startSelecting() {
+        selectedNames = []
+        albumView.isEditing = true
+        setToolbarVisible(true)
+        updateSelectionUI()
+    }
+
+    private func endSelecting() {
+        selectedNames = []
+        albumView.isEditing = false
+        setToolbarVisible(false)
+        updateSelectionUI()
+    }
+
+    // The toolbar takes the tab bar's place: from iOS 26 the tab bar floats and would cover it
+    private func setToolbarVisible(_ visible: Bool) {
+        if #available(iOS 18.0, *) {
+            tabBarController?.setTabBarHidden(visible, animated: true)
+        }
+        navigationController?.setToolbarHidden(!visible, animated: true)
+    }
+
+    private func updateSelectionUI() {
+        if albumView.isEditing {
+            title = "album.selected_count".localized(with: selectedNames.count)
+            navigationItem.rightBarButtonItems = [cancelButton]
+        } else {
+            updateNavTitle()
+            navigationItem.rightBarButtonItems = [addButton, showsAlbum && !filteredDatas.isEmpty ? selectButton : nil].compactMap { $0 }
+        }
+        let allSelected = !filteredDatas.isEmpty && selectedNames.count == filteredDatas.count
+        selectAllButton.title = (allSelected ? "album.deselect_all" : "album.select_all").localized()
+        trashButton.isEnabled = !selectedNames.isEmpty
+    }
+
+    // Reloading clears the grid's selection. Photos no longer on screen are dropped from it, so
+    // nothing is ever deleted that the user can't see selected.
+    private func restoreSelection() {
+        guard albumView.isEditing else { return }
+        selectedNames.formIntersection(filteredDatas.map { $0.nameData })
+        for (index, lnkData) in filteredDatas.enumerated() where selectedNames.contains(lnkData.nameData) {
+            albumView.selectItem(at: IndexPath(item: index, section: 0), animated: false, scrollPosition: [])
+        }
+    }
+
+    @objc private func selectTapped() {
+        startSelecting()
+    }
+
+    @objc private func cancelSelectingTapped() {
+        endSelecting()
+    }
+
+    @objc private func selectAllTapped() {
+        let names = Set(filteredDatas.map { $0.nameData })
+        selectedNames = selectedNames == names ? [] : names
+        for index in filteredDatas.indices {
+            let indexPath = IndexPath(item: index, section: 0)
+            if selectedNames.isEmpty {
+                albumView.deselectItem(at: indexPath, animated: false)
+            } else {
+                albumView.selectItem(at: indexPath, animated: false, scrollPosition: [])
+            }
+        }
+        updateSelectionUI()
+    }
+
+    @objc private func deleteSelectedTapped() {
+        let names = filteredDatas.map { $0.nameData }.filter { selectedNames.contains($0) }
+        guard !names.isEmpty else { return }
+        let alert = UIAlertController(title: "album.delete_confirm.title".localized(),
+                                      message: "album.delete_confirm.message".localized(with: names.count),
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "button.delete".localized(), style: .destructive) { [weak self] _ in
+            self?.deletePhotos(names)
+        })
+        alert.addAction(UIAlertAction(title: "button.cancel".localized(), style: .cancel))
+        present(alert, animated: true)
+    }
+
+    // The photos leave the album at once; any that couldn't be deleted come back with an alert
+    private func deletePhotos(_ names: [String]) {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        deletingNames.formUnion(names)
+        if albumView.isEditing { endSelecting() }
+        applyFilter()
+
+        PhotoDeletion.delete(names, userID: uid) { [weak self] failed in
+            self?.deletingNames.subtract(names)
+            NotificationCenter.default.post(name: .vaultDidChange, object: nil)
+            guard failed > 0, let self = self, self.viewIfLoaded?.window != nil, self.presentedViewController == nil else { return }
+            let alert = UIAlertController(title: "album.delete_failed.title".localized(),
+                                          message: "album.delete_failed.message".localized(with: failed),
+                                          preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "button.ok".localized(), style: .default))
+            self.present(alert, animated: true)
+        }
+    }
+
     // MARK: - Data
     // Applies the selected chip and the search text together
     private func applyFilter() {
         let searchText = searchController.searchBar.text ?? ""
         filteredDatas = lnkDatas.filter {
+            !deletingNames.contains($0.nameData) &&
             (preFilterType == nil || $0.typeData == preFilterType) &&
             (searchText.isEmpty || $0.nameData.range(of: searchText, options: .caseInsensitive) != nil)
         }
@@ -244,6 +368,8 @@ class OpenVaultController: UIViewController {
         albumView.isHidden = !showsAlbum
         tableView.reloadData()
         albumView.reloadData()
+        restoreSelection()
+        updateSelectionUI()
     }
 
     private func getAllDatas() {
@@ -366,7 +492,12 @@ extension OpenVaultController: UITableViewDelegate, UITableViewDataSource {
             message: "vault.delete_confirm.message".localized(with: lnkData.nameData),
             preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "button.delete".localized(), style: .destructive) { [weak self] _ in
-            self?.deleteItem(lnkData)
+            guard let self = self else { return }
+            if lnkData.typeData == VaultCategory.images.typeKey, self.showsAlbum {
+                self.deletePhotos([lnkData.nameData])
+            } else {
+                self.deleteItem(lnkData)
+            }
         })
         alert.addAction(UIAlertAction(title: "button.cancel".localized(), style: .cancel) { [weak self] _ in
             self?.tableView.setEditing(false, animated: true)
@@ -386,8 +517,6 @@ extension OpenVaultController: UITableViewDelegate, UITableViewDataSource {
                 guard let self = self else { return }
                 self.lnkDatas.removeAll { $0.nameData == lnkData.nameData }
                 self.applyFilter()
-                // In the album the photo just disappears, as in Photos
-                if self.showsAlbum { return }
 
                 let alert = UIAlertController(title: "alert.deleted.title".localized(), message: "alert.deleted.message".localized(), preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: "button.ok".localized(), style: .default) { _ in
@@ -415,16 +544,43 @@ extension OpenVaultController: UICollectionViewDelegate, UICollectionViewDataSou
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        if collectionView.isEditing {
+            selectedNames.insert(filteredDatas[indexPath.item].nameData)
+            updateSelectionUI()
+            return
+        }
         collectionView.deselectItem(at: indexPath, animated: true)
         openItem(filteredDatas[indexPath.item])
     }
 
-    // Long press to delete; the list uses swipe
+    func collectionView(_ collectionView: UICollectionView, didDeselectItemAt indexPath: IndexPath) {
+        guard collectionView.isEditing else { return }
+        selectedNames.remove(filteredDatas[indexPath.item].nameData)
+        updateSelectionUI()
+    }
+
+    // Dragging across photos selects them, as in Photos
+    func collectionView(_ collectionView: UICollectionView, shouldBeginMultipleSelectionInteractionAt indexPath: IndexPath) -> Bool {
+        true
+    }
+
+    func collectionView(_ collectionView: UICollectionView, didBeginMultipleSelectionInteractionAt indexPath: IndexPath) {
+        if !collectionView.isEditing { startSelecting() }
+    }
+
+    // Long press to select or delete; the list uses swipe
     func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemsAt indexPaths: [IndexPath], point: CGPoint) -> UIContextMenuConfiguration? {
-        guard let indexPath = indexPaths.first else { return nil }
+        guard !collectionView.isEditing, let indexPath = indexPaths.first else { return nil }
         let lnkData = filteredDatas[indexPath.item]
         return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
             UIMenu(title: lnkData.nameData, children: [
+                UIAction(title: "album.select".localized(), image: UIImage(systemName: "checkmark.circle")) { _ in
+                    guard let self = self else { return }
+                    self.startSelecting()
+                    self.selectedNames = [lnkData.nameData]
+                    self.restoreSelection()
+                    self.updateSelectionUI()
+                },
                 UIAction(title: "button.delete".localized(), image: UIImage(systemName: "trash"), attributes: .destructive) { _ in
                     self?.confirmDelete(lnkData)
                 }

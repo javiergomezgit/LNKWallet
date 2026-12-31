@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		22A1B0C0306400000000D019 /* PhotoDeletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D003 /* PhotoDeletion.swift */; };
 		22A1B0C0306400000000D011 /* LockedPhotos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D001 /* LockedPhotos.swift */; };
 		22A1B0C0306400000000D012 /* PhotoFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D002 /* PhotoFile.swift */; };
 		22A1B0C0306400000000D013 /* PhotoFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1B0C0306400000000D002 /* PhotoFile.swift */; };
@@ -146,6 +147,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		22A1B0C0306400000000D003 /* PhotoDeletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDeletion.swift; sourceTree = "<group>"; };
 		22A1B0C0306400000000D001 /* LockedPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockedPhotos.swift; sourceTree = "<group>"; };
 		22A1B0C0306400000000D002 /* PhotoFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoFile.swift; sourceTree = "<group>"; };
 		22A1B0C0306400000000D030 /* LNK Lock Camera.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = "LNK Lock Camera.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -307,6 +309,7 @@
 				224E8689285F6FCA00F4A575 /* Encryption */,
 				2295C57D2748722E0050FA7D /* Lock_n_Key_Wallet.xcdatamodeld */,
 				225C83A93063337D00A059F9 /* AutoFillSync.swift */,
+				22A1B0C0306400000000D003 /* PhotoDeletion.swift */,
 				22A1B0C0306400000000D001 /* LockedPhotos.swift */,
 				22A1B0C0306400000000C002 /* PhotoQueue.swift */,
 				22A1B0C0306400000000C001 /* LNKShortcuts.swift */,
@@ -729,6 +732,7 @@
 				227421842F7DAE280027D985 /* CategoryCardCell.swift in Sources */,
 				7A1B2C3D4E5F678901234568 /* SessionManager.swift in Sources */,
 				225C838C3063309900A059F9 /* AppGroup.swift in Sources */,
+				22A1B0C0306400000000D019 /* PhotoDeletion.swift in Sources */,
 				22A1B0C0306400000000D012 /* PhotoFile.swift in Sources */,
 				22A1B0C0306400000000D011 /* LockedPhotos.swift in Sources */,
 				22A1B0C0306400000000C014 /* OpenQuickCameraIntent.swift in Sources */,
