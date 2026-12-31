@@ -142,7 +142,6 @@ class DataImageController: UIViewController {
                     self.showAlert(title: "alert.error.title".localized(), message: "alert.error.store_image.message".localized())
                     return
                 }
-                ImageThumbnails.remove(nameData: name, userID: uid)
                 NotificationCenter.default.post(name: .vaultDidChange, object: nil)
                 completion()
             }
@@ -153,7 +152,16 @@ class DataImageController: UIViewController {
                 finish(false)
                 return
             }
-            DBManager.shared.saveEncryptedDataImage(nameOfData: name, lnkData: encrypted, userID: uid, completion: finish)
+            ImageThumbnails.discard(nameData: name, userID: uid) { discarded in
+                guard discarded else { finish(false); return }
+                DBManager.shared.saveEncryptedDataImage(nameOfData: name, lnkData: encrypted, userID: uid) { success in
+                    guard success else { finish(false); return }
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        ImageThumbnails.store(image, nameData: name, userID: uid)
+                        finish(true)
+                    }
+                }
+            }
         }
     }
 
