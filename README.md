@@ -17,11 +17,16 @@ as typed, and real encryption based on the master password is planned.
 
 - **Passwords** — name, email, username, password, website
 - **Payment cards** — card details with a camera scanner for instant capture
-- **Images** — photo-library or camera capture, obfuscated before upload
+- **Images** — a photo album filled from the photo library or the camera, titles
+  optional, obfuscated before upload
+- **Quick camera** (2.2.0) — a Home and Lock Screen widget, a Control Center button and a
+  shortcut open a camera that saves straight to the vault. It works without unlocking the
+  app, and from iOS 18 without unlocking the iPhone, and never shows the photos taken
 - **Secure notes** — freeform text, obfuscated like everything else
 - **Tools** — password generator and a password-health check (weak / reused)
 - **Lock** — master password on launch and on return from background, optional
-  Face ID unlock, and a configurable wipe after N failed attempts. The vault is
+  Face ID unlock, and a growing wait after N failed attempts (erasing the vault
+  instead is optional and off by default). The vault is
   covered in the app switcher and while the screen is recorded or shared
 - **Clipboard** — copied passwords stay on the device and are cleared after a delay
   set in Settings; a saved password can be copied without revealing it
@@ -34,7 +39,8 @@ as typed, and real encryption based on the master password is planned.
 ## Tech stack
 
 UIKit + storyboards, Swift 5, iOS 17.0 minimum. The `LNK AutoFill` credential provider
-extension needs iOS 17.6; saving and generating passwords from it need iOS 26.2. Sign
+extension needs iOS 17.6; saving and generating passwords from it need iOS 26.2. `LNK
+Widgets` needs iOS 17.0 and `LNK Lock Camera`, the Lock Screen camera, iOS 18.0. Sign
 in with Apple for authentication. Firebase (Auth, Firestore, Storage) for item data, CloudKit for the
 master password. Dependencies are Swift Package Manager only — **there is no
 CocoaPods in this project** and no `.xcworkspace`.
